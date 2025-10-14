@@ -1,7 +1,7 @@
 version: "2"
 sql:
   - schema: "sql/schema"      # Path to SQL schema file(s)
-    queries: "sal/queries/"       # Folder where your SQL query files live
+    queries: "sql/queries"       # Folder where your SQL query files live
     engine: "postgresql"         # Database type (postgresql, mysql, etc.)
     gen:
       go:
