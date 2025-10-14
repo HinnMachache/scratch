@@ -1,0 +1,9 @@
+version: "2"
+sql:
+  - schema: "sql/schema"      # Path to SQL schema file(s)
+    queries: "sal/queries/"       # Folder where your SQL query files live
+    engine: "postgresql"         # Database type (postgresql, mysql, etc.)
+    gen:
+      go:
+        #package: "db"            # Go package name for generated code
+        out: "internal/database"       # Output folder for generated Go code

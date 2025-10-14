@@ -22,7 +22,7 @@ func main() {
 		// the program immediately with a non-zero status.
 	}
 
-	router := chi.NewRouter() // Creater a router
+	router := chi.NewRouter() // Main Router; Handles Routes and Middleware
 
 	router.Use(cors.Handler(cors.Options{	// Cors handler configuration, allow browser requests
 		AllowedOrigins:		[]string{"https://*", "http://*"},
@@ -32,6 +32,12 @@ func main() {
 		AllowCredentials:	false,
 		MaxAge:				300,
 	}))
+
+	v1router := chi.NewRouter() // /V1 Sub-router, Handles Routes and Middleware
+	v1router.Get("/healthz", handlerReadiness)	// Handle `/healthz` sub-router
+	v1router.Get("/err", handleErr)	// Handle `/err` sub-router
+
+	router.Mount("/v1", v1router) // Mounts `v1` sub-router to `router(main)` router
 
 	
 	srv := &http.Server{		// Connect router to server
